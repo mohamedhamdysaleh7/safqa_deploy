@@ -1,0 +1,611 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safqa — Bulk Ingestion &amp; Parser</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="959c8a58e77994c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'on-primary': '#FFFFFF',
+        'obsidian-black': '#0F172A',
+        'jade-green': '#10B981',
+        'jade-hover': '#059669',
+        'jade-tint': '#ECFDF5',
+        'jade-text': '#065F46',
+        'silver-gray': '#D3D3D3',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8FAFC',
+        'neutral-pill': '#F1F5F9',
+        'slate-muted': '#475569',
+        'status-warn': '#F59E0B',
+        'warn-tint': '#FEF3C7',
+        'warn-text': '#92400E',
+        'status-error': '#EF4444',
+        'error-tint': '#FEF2F2',
+        'error-text': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Roboto Slab"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Cairo"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;family=Cairo:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-subtle text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Sticky Navbar (64px, Obsidian Black #0F172A, No Role-Switcher) -->
+    <header class="sticky top-0 z-30 h-16 bg-primary text-on-primary border-b border-primary">
+      <div class="max-w-[1280px] mx-auto h-full px-6 flex items-center justify-between gap-6">
+        <!-- Safqa Logo (min-width 108px, generous clear space) -->
+        <a href="../bulk-ingestion/BulkIngestionParser.html" class="min-w-[108px] px-2 py-1 inline-flex items-center gap-2.5 shrink-0" aria-label="Safqa Home">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 5L30 14.5V29H22.5V20.5H13.5V29H6V14.5L18 5Z" stroke="#10B981" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M12.5 18.5L16.5 22.5L25 14" stroke="#10B981" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">Safqa</span>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="flex items-center gap-2">
+          <a href="../bulk-ingestion/BulkIngestionParser.html" aria-current="page" class="px-3 py-1.5 rounded bg-jade-green text-primary font-label text-label-lg whitespace-nowrap">
+            <span data-design-text-token="label-lg">Ingestion &amp; Inventory</span>
+          </a>
+          <a href="../card-generator/WhiteLabelCardGenerator.html" class="px-3 py-1.5 rounded text-silver-gray hover:text-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Card Generator</span>
+          </a>
+          <a href="../buyer-requests/BuyerRequestsProfile.html" class="px-3 py-1.5 rounded text-silver-gray hover:text-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Buyer Requests &amp; Profile</span>
+          </a>
+        </nav>
+
+        <!-- Broker Identity (Static, no role-switcher) -->
+        <div class="hidden md:flex items-center gap-2.5 shrink-0">
+          <span class="font-body text-arabic-body text-on-primary" dir="auto" data-design-text-token="arabic-body">كريم منصور</span>
+          <span class="text-silver-gray font-label text-label-sm tabular-nums" dir="ltr" data-design-text-token="label-sm">01001234567</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace (max-width 1280px, 24px outer padding) -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto p-6">
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Bulk Ingestion &amp; Parser</h1>
+          <p class="font-label text-body-md text-slate-muted" data-design-text-token="body-md">
+            Paste WhatsApp co-broking messages or upload a chat export to extract clean listings and spot buyer matches in green.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-jade-tint text-jade-text border border-jade-green px-2.5 py-1 font-label text-label-sm">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">2 Buyer Matches</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-neutral-pill text-on-surface px-2.5 py-1 font-label text-label-sm">
+            <span data-design-text-token="label-sm">4 Parsed Listings</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Split 2-Column Layout: 35% Left Ingestion Panel / 65% Right Property Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column (35% / 4 cols, sticky on desktop) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 bg-surface border border-silver-gray rounded-md p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">WhatsApp Batch Input</h2>
+            <span class="font-label text-label-sm text-slate-muted tabular-nums" data-design-text-token="label-sm">Max 200 msgs</span>
+          </div>
+
+          <!-- Ingestion Mode Tabs -->
+          <div class="grid grid-cols-2 gap-2 p-1 bg-surface-subtle border border-silver-gray rounded" role="tablist" aria-label="Ingestion Method">
+            <button id="tab-paste" type="button" role="tab" aria-selected="true" onclick="switchIngestTab(&#39;paste&#39;)" class="h-9 rounded bg-primary text-on-primary font-label text-label-sm inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">content_paste</span>
+              <span data-design-text-token="label-sm">Paste Messages</span>
+            </button>
+            <button id="tab-upload" type="button" role="tab" aria-selected="false" onclick="switchIngestTab(&#39;upload&#39;)" class="h-9 rounded bg-transparent text-on-surface hover:bg-surface font-label text-label-sm inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-sm">Upload .txt Chat</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Bulk Paste -->
+          <div id="panel-paste" class="flex flex-col gap-3">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Raw WhatsApp Group Messages</span>
+              <textarea id="whatsapp-paste-input" dir="auto" rows="8" placeholder="الصق رسائل جروبات العقارات هنا..." class="min-h-[180px] w-full p-3 rounded bg-surface border border-silver-gray text-on-surface font-body text-arabic-body focus:outline-none focus:border-jade-green focus:ring-2 focus:ring-jade-green">🔥 لقطة شقة 165م في التجمع الخامس تشطيب الترا سوبر لوكس 3 غرف نوم و2 حمام فيو حديقة السعر 3 مليون و500 للتواصل أ/ أحمد 01012345678
+
+دوبلكس 240م بحديقة خاصة 60م في الشيخ زايد كمبوند قريب من هايبر وان نص تشطيب مطلوب 6.2M للتواصل أ/ طارق 01123456789
+
+شقة للبيع 165م التجمع الخامس الترا سوبر لوكس 3 غرف السعر 3 مليون و500 ألف م/ خالد 01234567890
+
+فيلا مستقلة 320م للبيع في مدينتي تشطيب كامل جاهزة للمعاينة السعر خاص للتواصل أ/ هاني 01555667788</textarea>
+            </label>
+            <p id="paste-error" class="hidden font-label text-label-sm text-status-error" role="alert">
+              Please paste at least one WhatsApp property message.
+            </p>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="processBatch()" class="h-10 px-4 w-full rounded bg-jade-green hover:bg-jade-hover text-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade-green">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-lg">Process Messages</span>
+            </button>
+          </div>
+
+          <!-- Panel 2: .txt Upload -->
+          <div id="panel-upload" class="hidden flex flex-col gap-3">
+            <label class="border-2 border-dashed border-silver-gray hover:border-jade-green rounded-md p-6 bg-surface-subtle flex flex-col items-center justify-center text-center gap-2 cursor-pointer transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-3xl text-primary" aria-hidden="true">description</span>
+              <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Drop WhatsApp .txt export here</span>
+              <span class="font-label text-label-sm text-slate-muted" data-design-text-token="label-sm">Supports iOS &amp; Android exports up to 5 MB</span>
+              <input id="txt-file-input" type="file" accept=".txt" class="sr-only" onchange="handleFileSelect(this)">
+            </label>
+            <p id="file-status" class="font-label text-label-sm text-slate-muted hidden"></p>
+            <button type="button" onclick="processBatch()" class="h-10 px-4 w-full rounded bg-jade-green hover:bg-jade-hover text-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">upload</span>
+              <span data-design-text-token="label-lg">Process File</span>
+            </button>
+          </div>
+
+          <div id="ingest-toast" class="hidden rounded bg-jade-tint border border-jade-green px-3 py-2 font-label text-label-sm text-jade-text">
+            Batch processed: 4 listings extracted, 2 matched to saved buyers.
+          </div>
+        </aside>
+
+        <!-- Right Column (65% / 8 cols): Search, Filter & Property Card Grid -->
+        <section class="lg:col-span-8 flex flex-col gap-4" aria-label="Parsed Property Inventory">
+          <!-- Search & Filter Bar -->
+          <div class="bg-surface border border-silver-gray rounded-md p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3 flex-1">
+              <label class="relative flex-1 min-w-[200px]">
+                <span class="sr-only">Search listings</span>
+                <span class="material-symbols-outlined text-lg text-slate-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <input id="inventory-search" type="search" oninput="filterListings()" placeholder="Search area or description..." class="h-10 w-full pl-9 pr-3 rounded bg-surface border border-silver-gray text-on-surface font-label text-body-md focus:outline-none focus:border-jade-green focus:ring-2 focus:ring-jade-green">
+              </label>
+
+              <select id="type-filter" onchange="filterListings()" aria-label="Filter by Property Type" class="h-10 px-3 rounded bg-surface border border-silver-gray text-on-surface font-label text-body-md focus:outline-none focus:border-jade-green focus:ring-2 focus:ring-jade-green">
+                <option value="all">All Types</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Duplex">Duplex</option>
+                <option value="Villa">Villa</option>
+              </select>
+            </div>
+
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 h-10 rounded border border-silver-gray bg-surface-subtle">
+              <input id="matched-only-toggle" type="checkbox" onchange="filterListings()" class="rounded border-silver-gray text-jade-green focus:ring-jade-green">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Matched Buyers Only</span>
+            </label>
+          </div>
+
+          <!-- 2-Column Property Card Grid -->
+          <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+            <!-- Card 1: Buyer-Matched (Green Highlighted) -->
+            <article data-listing-card data-matched="true" data-type="Apartment" data-search="التجمع الخامس شقة تشطيب الترا سوبر لوكس" data-component-id="card-matched" data-component-type="card" data-component-variant="action" class="bg-jade-tint border-2 border-jade-green rounded-md p-5 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div class="flex flex-col gap-1">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="w-fit inline-flex items-center gap-1 rounded-full bg-jade-tint text-jade-text border border-jade-green px-2.5 py-1 font-label text-label-sm">
+                      <span class="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm">Matches: أحمد سامي</span>
+                    </span>
+                    <h3 class="font-title text-arabic-title text-primary mt-1" dir="auto" data-design-text-token="arabic-title">
+                      شقة للبيع — التجمع الخامس
+                    </h3>
+                  </div>
+                  <span class="rounded-full bg-neutral-pill text-on-surface px-2.5 py-1 font-label text-label-sm shrink-0" data-design-text-token="label-sm">Apartment</span>
+                </header>
+
+                <div class="flex items-center gap-4 font-label text-label-lg text-primary tabular-nums" dir="ltr">
+                  <span data-price-display data-design-text-token="label-lg">3,500,000 EGP</span>
+                  <span class="text-slate-muted">·</span>
+                  <span data-size-display data-design-text-token="label-lg">165 sqm</span>
+                </div>
+
+                <p class="font-body text-arabic-body text-on-surface" dir="auto" data-desc-display data-design-text-token="arabic-body">
+                  تشطيب الترا سوبر لوكس، 3 غرف نوم، 2 حمام، فيو مفتوح على حديقة، استلام فوري.
+                </p>
+
+                <!-- Inline Edit Drawer (Hidden by default) -->
+                <div class="hidden flex-col gap-2 bg-surface border border-silver-gray rounded p-3" data-edit-form>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label text-label-sm text-slate-muted">Price (EGP)</span>
+                      <input type="number" value="3500000" dir="ltr" class="h-9 px-2 rounded border border-silver-gray font-label text-body-md tabular-nums" data-edit-price>
+                    </label>
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label text-label-sm text-slate-muted">Size (sqm)</span>
+                      <input type="number" value="165" dir="ltr" class="h-9 px-2 rounded border border-silver-gray font-label text-body-md tabular-nums" data-edit-size>
+                    </label>
+                  </div>
+                  <div class="flex justify-end gap-2 mt-1">
+                    <button type="button" onclick="toggleEdit(this, false)" class="h-8 px-3 rounded border border-silver-gray font-label text-label-sm text-on-surface">Cancel</button>
+                    <button type="button" onclick="saveInlineEdit(this)" class="h-8 px-3 rounded bg-jade-green text-primary font-label text-label-sm">Save</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <!-- Isolated Internal Co-Broker Box -->
+                <div class="bg-surface-subtle border border-dashed border-silver-gray rounded p-3 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-slate-muted" data-design-text-token="label-sm">Internal Co-Broker (Hidden from Client)</span>
+                  <span class="font-label text-label-sm text-primary tabular-nums" dir="ltr" data-design-text-token="label-sm">أ/ أحمد · 01012345678</span>
+                </div>
+
+                <footer class="flex items-center justify-between gap-2 pt-1">
+                  <button type="button" onclick="toggleEdit(this, true)" class="h-9 px-3 rounded bg-surface border border-silver-gray text-primary hover:bg-surface-subtle font-label text-label-sm inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
+                    <span data-design-text-token="label-sm">Edit</span>
+                  </button>
+                  <a href="../card-generator/WhiteLabelCardGenerator.html" class="h-9 px-3 rounded bg-jade-green hover:bg-jade-hover text-primary font-label text-label-sm inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">style</span>
+                    <span data-design-text-token="label-sm">Generate Card</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Card 2: Buyer-Matched (Green Highlighted) -->
+            <article data-listing-card data-matched="true" data-type="Duplex" data-search="الشيخ زايد دوبلكس حديقة هايبر وان" data-component-id="card-matched-2" data-component-type="card" data-component-variant="action" class="bg-jade-tint border-2 border-jade-green rounded-md p-5 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div class="flex flex-col gap-1">
+                    <span role="status" class="w-fit inline-flex items-center gap-1 rounded-full bg-jade-tint text-jade-text border border-jade-green px-2.5 py-1 font-label text-label-sm">
+                      <span class="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm">Matches: سارة محمود</span>
+                    </span>
+                    <h3 class="font-title text-arabic-title text-primary mt-1" dir="auto" data-design-text-token="arabic-title">
+                      دوبلكس بحديقة — الشيخ زايد
+                    </h3>
+                  </div>
+                  <span class="rounded-full bg-neutral-pill text-on-surface px-2.5 py-1 font-label text-label-sm shrink-0" data-design-text-token="label-sm">Duplex</span>
+                </header>
+
+                <div class="flex items-center gap-4 font-label text-label-lg text-primary tabular-nums" dir="ltr">
+                  <span data-price-display data-design-text-token="label-lg">6,200,000 EGP</span>
+                  <span class="text-slate-muted">·</span>
+                  <span data-size-display data-design-text-token="label-lg">240 sqm</span>
+                </div>
+
+                <p class="font-body text-arabic-body text-on-surface" dir="auto" data-desc-display data-design-text-token="arabic-body">
+                  كمبوند هادئ قريب من هايبر وان، حديقة خاصة 60م، نص تشطيب.
+                </p>
+
+                <div class="hidden flex-col gap-2 bg-surface border border-silver-gray rounded p-3" data-edit-form>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label text-label-sm text-slate-muted">Price (EGP)</span>
+                      <input type="number" value="6200000" dir="ltr" class="h-9 px-2 rounded border border-silver-gray font-label text-body-md tabular-nums" data-edit-price>
+                    </label>
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label text-label-sm text-slate-muted">Size (sqm)</span>
+                      <input type="number" value="240" dir="ltr" class="h-9 px-2 rounded border border-silver-gray font-label text-body-md tabular-nums" data-edit-size>
+                    </label>
+                  </div>
+                  <div class="flex justify-end gap-2 mt-1">
+                    <button type="button" onclick="toggleEdit(this, false)" class="h-8 px-3 rounded border border-silver-gray font-label text-label-sm text-on-surface">Cancel</button>
+                    <button type="button" onclick="saveInlineEdit(this)" class="h-8 px-3 rounded bg-jade-green text-primary font-label text-label-sm">Save</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <div class="bg-surface-subtle border border-dashed border-silver-gray rounded p-3 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-slate-muted" data-design-text-token="label-sm">Internal Co-Broker (Hidden from Client)</span>
+                  <span class="font-label text-label-sm text-primary tabular-nums" dir="ltr" data-design-text-token="label-sm">أ/ طارق · 01123456789</span>
+                </div>
+
+                <footer class="flex items-center justify-between gap-2 pt-1">
+                  <button type="button" onclick="toggleEdit(this, true)" class="h-9 px-3 rounded bg-surface border border-silver-gray text-primary hover:bg-surface-subtle font-label text-label-sm inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
+                    <span data-design-text-token="label-sm">Edit</span>
+                  </button>
+                  <a href="../card-generator/WhiteLabelCardGenerator.html" class="h-9 px-3 rounded bg-jade-green hover:bg-jade-hover text-primary font-label text-label-sm inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">style</span>
+                    <span data-design-text-token="label-sm">Generate Card</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Card 3: Possible Duplicate (Amber Warning Badge) -->
+            <article data-listing-card data-matched="false" data-type="Apartment" data-search="التجمع الخامس شقة 165م الترا سوبر لوكس" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-silver-gray rounded-md p-5 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-2">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="w-fit inline-flex items-center gap-1 rounded-full bg-warn-tint text-warn-text px-2.5 py-1 font-label text-label-sm">
+                        <span class="material-symbols-outlined text-sm" aria-hidden="true">warning</span>
+                        <span data-design-text-token="label-sm">Possible Duplicate</span>
+                      </span>
+                      <button type="button" onclick="dismissCard(this)" class="font-label text-label-sm text-slate-muted hover:text-status-error">Dismiss</button>
+                    </div>
+                    <h3 class="font-title text-arabic-title text-primary mt-1" dir="auto" data-design-text-token="arabic-title">
+                      شقة للبيع — التجمع الخامس
+                    </h3>
+                  </div>
+                  <span class="rounded-full bg-neutral-pill text-on-surface px-2.5 py-1 font-label text-label-sm shrink-0" data-design-text-token="label-sm">Apartment</span>
+                </header>
+
+                <div class="flex items-center gap-4 font-label text-label-lg text-primary tabular-nums" dir="ltr">
+                  <span data-price-display data-design-text-token="label-lg">3,500,000 EGP</span>
+                  <span class="text-slate-muted">·</span>
+                  <span data-size-display data-design-text-token="label-lg">165 sqm</span>
+                </div>
+
+                <p class="font-body text-arabic-body text-on-surface" dir="auto" data-desc-display data-design-text-token="arabic-body">
+                  شقة 165م بالتجمع الخامس الترا سوبر لوكس 3 غرف.
+                </p>
+
+                <div class="hidden flex-col gap-2 bg-surface-subtle border border-silver-gray rounded p-3" data-edit-form>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label text-label-sm text-slate-muted">Price (EGP)</span>
+                      <input type="number" value="3500000" dir="ltr" class="h-9 px-2 rounded border border-silver-gray font-label text-body-md tabular-nums" data-edit-price>
+                    </label>
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label text-label-sm text-slate-muted">Size (sqm)</span>
+                      <input type="number" value="165" dir="ltr" class="h-9 px-2 rounded border border-silver-gray font-label text-body-md tabular-nums" data-edit-size>
+                    </label>
+                  </div>
+                  <div class="flex justify-end gap-2 mt-1">
+                    <button type="button" onclick="toggleEdit(this, false)" class="h-8 px-3 rounded border border-silver-gray font-label text-label-sm text-on-surface">Cancel</button>
+                    <button type="button" onclick="saveInlineEdit(this)" class="h-8 px-3 rounded bg-jade-green text-primary font-label text-label-sm">Save</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <div class="bg-surface-subtle border border-dashed border-silver-gray rounded p-3 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-slate-muted" data-design-text-token="label-sm">Internal Co-Broker (Hidden from Client)</span>
+                  <span class="font-label text-label-sm text-primary tabular-nums" dir="ltr" data-design-text-token="label-sm">م/ خالد · 01234567890</span>
+                </div>
+
+                <footer class="flex items-center justify-between gap-2 pt-1">
+                  <button type="button" onclick="toggleEdit(this, true)" class="h-9 px-3 rounded bg-surface border border-silver-gray text-primary hover:bg-surface-subtle font-label text-label-sm inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
+                    <span data-design-text-token="label-sm">Edit</span>
+                  </button>
+                  <a href="../card-generator/WhiteLabelCardGenerator.html" class="h-9 px-3 rounded bg-surface border border-primary text-primary hover:bg-surface-subtle font-label text-label-sm inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">style</span>
+                    <span data-design-text-token="label-sm">Generate Card</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Card 4: Price on Request (Amber Badge + Inline Edit) -->
+            <article data-listing-card data-matched="false" data-type="Villa" data-search="مدينتي فيلا مستقلة تشطيب كامل" data-component-id="card-outlined-2" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-silver-gray rounded-md p-5 flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div class="flex flex-col gap-1">
+                    <span role="status" class="w-fit inline-flex items-center gap-1 rounded-full bg-warn-tint text-warn-text px-2.5 py-1 font-label text-label-sm">
+                      <span class="material-symbols-outlined text-sm" aria-hidden="true">payments</span>
+                      <span data-design-text-token="label-sm">Price on Request</span>
+                    </span>
+                    <h3 class="font-title text-arabic-title text-primary mt-1" dir="auto" data-design-text-token="arabic-title">
+                      فيلا مستقلة — مدينتي
+                    </h3>
+                  </div>
+                  <span class="rounded-full bg-neutral-pill text-on-surface px-2.5 py-1 font-label text-label-sm shrink-0" data-design-text-token="label-sm">Villa</span>
+                </header>
+
+                <div class="flex items-center gap-4 font-label text-label-lg text-primary tabular-nums" dir="ltr">
+                  <span data-price-display data-design-text-token="label-lg">Price on Request</span>
+                  <span class="text-slate-muted">·</span>
+                  <span data-size-display data-design-text-token="label-lg">320 sqm</span>
+                </div>
+
+                <p class="font-body text-arabic-body text-on-surface" dir="auto" data-desc-display data-design-text-token="arabic-body">
+                  فيلا مستقلة موقع مميز في مدينتي، تشطيب كامل، جاهزة للمعاينة.
+                </p>
+
+                <div class="hidden flex-col gap-2 bg-surface-subtle border border-silver-gray rounded p-3" data-edit-form>
+                  <div class="grid grid-cols-2 gap-2">
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label text-label-sm text-slate-muted">Price (EGP)</span>
+                      <input type="number" placeholder="9500000" dir="ltr" class="h-9 px-2 rounded border border-silver-gray font-label text-body-md tabular-nums" data-edit-price>
+                    </label>
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label text-label-sm text-slate-muted">Size (sqm)</span>
+                      <input type="number" value="320" dir="ltr" class="h-9 px-2 rounded border border-silver-gray font-label text-body-md tabular-nums" data-edit-size>
+                    </label>
+                  </div>
+                  <div class="flex justify-end gap-2 mt-1">
+                    <button type="button" onclick="toggleEdit(this, false)" class="h-8 px-3 rounded border border-silver-gray font-label text-label-sm text-on-surface">Cancel</button>
+                    <button type="button" onclick="saveInlineEdit(this)" class="h-8 px-3 rounded bg-jade-green text-primary font-label text-label-sm">Save</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <div class="bg-surface-subtle border border-dashed border-silver-gray rounded p-3 flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-slate-muted" data-design-text-token="label-sm">Internal Co-Broker (Hidden from Client)</span>
+                  <span class="font-label text-label-sm text-primary tabular-nums" dir="ltr" data-design-text-token="label-sm">أ/ هاني · 01555667788</span>
+                </div>
+
+                <footer class="flex items-center justify-between gap-2 pt-1">
+                  <button type="button" onclick="toggleEdit(this, true)" class="h-9 px-3 rounded bg-surface border border-silver-gray text-primary hover:bg-surface-subtle font-label text-label-sm inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
+                    <span data-design-text-token="label-sm">Edit</span>
+                  </button>
+                  <a href="../card-generator/WhiteLabelCardGenerator.html" class="h-9 px-3 rounded bg-surface border border-primary text-primary hover:bg-surface-subtle font-label text-label-sm inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">style</span>
+                    <span data-design-text-token="label-sm">Generate Card</span>
+                  </a>
+                </footer>
+              </div>
+            </article>
+          </div>
+
+          <!-- Zero Results Empty State -->
+          <div id="empty-filter-state" class="hidden bg-surface border border-silver-gray rounded-md p-8 text-center flex-col items-center gap-3">
+            <span class="material-symbols-outlined text-3xl text-slate-muted" aria-hidden="true">filter_alt_off</span>
+            <p class="font-label text-label-lg text-primary">No listings match your current filters</p>
+            <button type="button" onclick="resetFilters()" class="h-9 px-4 rounded bg-primary text-on-primary font-label text-label-sm">Reset Filters</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function switchIngestTab(tab) {
+      var pasteBtn = document.getElementById('tab-paste');
+      var uploadBtn = document.getElementById('tab-upload');
+      var pastePanel = document.getElementById('panel-paste');
+      var uploadPanel = document.getElementById('panel-upload');
+      if (tab === 'paste') {
+        pasteBtn.className = 'h-9 rounded bg-primary text-on-primary font-label text-label-sm inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change';
+        uploadBtn.className = 'h-9 rounded bg-transparent text-on-surface hover:bg-surface font-label text-label-sm inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change';
+        pastePanel.classList.remove('hidden');
+        uploadPanel.classList.add('hidden');
+      } else {
+        uploadBtn.className = 'h-9 rounded bg-primary text-on-primary font-label text-label-sm inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change';
+        pasteBtn.className = 'h-9 rounded bg-transparent text-on-surface hover:bg-surface font-label text-label-sm inline-flex items-center justify-center gap-1.5 transition-colors duration-state-change';
+        uploadPanel.classList.remove('hidden');
+        pastePanel.classList.add('hidden');
+      }
+    }
+
+    function handleFileSelect(input) {
+      var status = document.getElementById('file-status');
+      if (input.files && input.files[0]) {
+        status.textContent = 'Selected: ' + input.files[0].name;
+        status.classList.remove('hidden');
+      }
+    }
+
+    function processBatch() {
+      var txt = document.getElementById('whatsapp-paste-input').value.trim();
+      var err = document.getElementById('paste-error');
+      var toast = document.getElementById('ingest-toast');
+      if (!txt && !document.getElementById('panel-paste').classList.contains('hidden')) {
+        err.classList.remove('hidden');
+        toast.classList.add('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      toast.classList.remove('hidden');
+    }
+
+    function filterListings() {
+      var query = document.getElementById('inventory-search').value.trim().toLowerCase();
+      var type = document.getElementById('type-filter').value;
+      var matchedOnly = document.getElementById('matched-only-toggle').checked;
+      var cards = document.querySelectorAll('[data-listing-card]');
+      var visible = 0;
+
+      cards.forEach(function (card) {
+        if (card.dataset.dismissed === 'true') {
+          card.classList.add('hidden');
+          return;
+        }
+        var matchesQuery = !query || card.dataset.search.toLowerCase().indexOf(query) !== -1;
+        var matchesType = type === 'all' || card.dataset.type === type;
+        var matchesBuyer = !matchedOnly || card.dataset.matched === 'true';
+        if (matchesQuery && matchesType && matchesBuyer) {
+          card.classList.remove('hidden');
+          visible++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      var empty = document.getElementById('empty-filter-state');
+      if (visible === 0) {
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+      } else {
+        empty.classList.add('hidden');
+        empty.classList.remove('flex');
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('inventory-search').value = '';
+      document.getElementById('type-filter').value = 'all';
+      document.getElementById('matched-only-toggle').checked = false;
+      filterListings();
+    }
+
+    function toggleEdit(btn, show) {
+      var card = btn.closest('[data-listing-card]');
+      var form = card.querySelector('[data-edit-form]');
+      if (show) {
+        form.classList.remove('hidden');
+        form.classList.add('flex');
+      } else {
+        form.classList.add('hidden');
+        form.classList.remove('flex');
+      }
+    }
+
+    function saveInlineEdit(btn) {
+      var card = btn.closest('[data-listing-card]');
+      var priceVal = Number(card.querySelector('[data-edit-price]').value);
+      var sizeVal = Number(card.querySelector('[data-edit-size]').value);
+      if (priceVal > 0) {
+        card.querySelector('[data-price-display]').textContent = priceVal.toLocaleString('en-US') + ' EGP';
+      }
+      if (sizeVal > 0) {
+        card.querySelector('[data-size-display]').textContent = sizeVal + ' sqm';
+      }
+      toggleEdit(btn, false);
+    }
+
+    function dismissCard(btn) {
+      var card = btn.closest('[data-listing-card]');
+      card.dataset.dismissed = 'true';
+      filterListings();
+    }
+  </script>
+
+
+</body></html>

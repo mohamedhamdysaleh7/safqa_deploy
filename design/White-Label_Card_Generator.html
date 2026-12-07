@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safqa — White-Label Card Generator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="959c8a58e77994c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'on-primary': '#FFFFFF',
+        'obsidian-black': '#0F172A',
+        'jade-green': '#10B981',
+        'jade-hover': '#059669',
+        'jade-tint': '#ECFDF5',
+        'jade-text': '#065F46',
+        'silver-gray': '#D3D3D3',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8FAFC',
+        'neutral-pill': '#F1F5F9',
+        'slate-muted': '#475569',
+        'status-warn': '#F59E0B',
+        'warn-tint': '#FEF3C7',
+        'warn-text': '#92400E',
+        'status-error': '#EF4444',
+        'error-tint': '#FEF2F2',
+        'error-text': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Roboto Slab"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Cairo"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;family=Cairo:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-subtle text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Sticky Navbar (64px, Obsidian Black #0F172A, No Role-Switcher) -->
+    <header class="sticky top-0 z-30 h-16 bg-primary text-on-primary border-b border-primary">
+      <div class="max-w-[1280px] mx-auto h-full px-6 flex items-center justify-between gap-6">
+        <a href="../bulk-ingestion/BulkIngestionParser.html" class="min-w-[108px] px-2 py-1 inline-flex items-center gap-2.5 shrink-0" aria-label="Safqa Home">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 5L30 14.5V29H22.5V20.5H13.5V29H6V14.5L18 5Z" stroke="#10B981" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M12.5 18.5L16.5 22.5L25 14" stroke="#10B981" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">Safqa</span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-2">
+          <a href="../bulk-ingestion/BulkIngestionParser.html" class="px-3 py-1.5 rounded text-silver-gray hover:text-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Ingestion &amp; Inventory</span>
+          </a>
+          <a href="../card-generator/WhiteLabelCardGenerator.html" aria-current="page" class="px-3 py-1.5 rounded bg-jade-green text-primary font-label text-label-lg whitespace-nowrap">
+            <span data-design-text-token="label-lg">Card Generator</span>
+          </a>
+          <a href="../buyer-requests/BuyerRequestsProfile.html" class="px-3 py-1.5 rounded text-silver-gray hover:text-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Buyer Requests &amp; Profile</span>
+          </a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2.5 shrink-0">
+          <span class="font-body text-arabic-body text-on-primary" dir="auto" data-design-text-token="arabic-body">كريم منصور</span>
+          <span class="text-silver-gray font-label text-label-sm tabular-nums" dir="ltr" data-design-text-token="label-sm">01001234567</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto p-6">
+      <div class="mb-6">
+        <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">White-Label Card Generator</h1>
+        <p class="font-label text-body-md text-slate-muted" data-design-text-token="body-md">
+          Preview client-ready PNG cards and formatted WhatsApp messages branded with your name and phone—with zero competitor contact leakage.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Listing Selector + Isolated Internal Co-Broker Reference -->
+        <aside class="lg:col-span-4 flex flex-col gap-4">
+          <div class="bg-surface border border-silver-gray rounded-md p-5 flex flex-col gap-3">
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Select Parsed Listing</h2>
+            <div class="flex flex-col gap-2" role="radiogroup" aria-label="Parsed listings">
+              <button type="button" onclick="selectListing(0, this)" data-selector-btn class="w-full text-left p-3 rounded border-2 border-jade-green bg-jade-tint flex flex-col gap-1 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-arabic-body text-primary font-bold" dir="auto">شقة للبيع — التجمع الخامس</span>
+                  <span class="rounded-full bg-jade-tint text-jade-text border border-jade-green px-2 py-0.5 font-label text-label-sm">Match</span>
+                </div>
+                <span class="font-label text-label-sm text-jade-text tabular-nums" dir="ltr">3,500,000 EGP · 165 sqm</span>
+              </button>
+
+              <button type="button" onclick="selectListing(1, this)" data-selector-btn class="w-full text-left p-3 rounded border border-silver-gray bg-surface hover:bg-surface-subtle flex flex-col gap-1 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-arabic-body text-primary font-bold" dir="auto">دوبلكس بحديقة — الشيخ زايد</span>
+                  <span class="rounded-full bg-jade-tint text-jade-text border border-jade-green px-2 py-0.5 font-label text-label-sm">Match</span>
+                </div>
+                <span class="font-label text-label-sm text-slate-muted tabular-nums" dir="ltr">6,200,000 EGP · 240 sqm</span>
+              </button>
+
+              <button type="button" onclick="selectListing(2, this)" data-selector-btn class="w-full text-left p-3 rounded border border-silver-gray bg-surface hover:bg-surface-subtle flex flex-col gap-1 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title text-arabic-body text-primary font-bold" dir="auto">فيلا مستقلة — مدينتي</span>
+                  <span class="rounded-full bg-warn-tint text-warn-text px-2 py-0.5 font-label text-label-sm">Price on Request</span>
+                </div>
+                <span class="font-label text-label-sm text-slate-muted tabular-nums" dir="ltr">Price on Request · 320 sqm</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Visually Isolated Internal Co-Broker & Matched Buyer Box -->
+          <div class="bg-surface border border-dashed border-silver-gray rounded-md p-5 flex flex-col gap-3">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-lg text-slate-muted" aria-hidden="true">visibility_off</span>
+              <h3 class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Internal Co-Broker (Hidden from Client)</h3>
+            </div>
+            <div class="bg-surface-subtle rounded p-3 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-slate-muted">Original Broker</span>
+                <span id="internal-broker-name" class="font-body text-arabic-body text-primary" dir="auto">أ/ أحمد</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-slate-muted">Private Phone</span>
+                <span id="internal-broker-phone" class="font-label text-label-sm text-primary tabular-nums" dir="ltr">01012345678</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-slate-muted">Matched Buyer</span>
+                <span id="internal-matched-buyer" class="font-body text-arabic-body text-jade-text" dir="auto">أحمد سامي (3M–4M)</span>
+              </div>
+            </div>
+            <a id="cobroker-call-link" href="tel:01012345678" class="h-9 px-3 rounded border border-silver-gray bg-surface hover:bg-surface-subtle text-primary font-label text-label-sm inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+              <span>Call Co-Broker to Confirm Unit</span>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Right Column: White-Labeled Client Card Preview (PNG Export) + WhatsApp Text -->
+        <section class="lg:col-span-8 flex flex-col gap-6" aria-label="White-Label Card Preview">
+          <!-- PNG Export Container -->
+          <div class="bg-surface border border-silver-gray rounded-md overflow-hidden max-w-xl w-full mx-auto">
+            <!-- Card Top Header -->
+            <div class="p-6 pb-4 border-b border-silver-gray flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <span id="preview-type-pill" class="w-fit rounded-full bg-neutral-pill text-primary px-2.5 py-1 font-label text-label-sm" data-design-text-token="label-sm">
+                  Apartment
+                </span>
+                <h2 id="preview-title" class="font-title text-headline-lg text-primary mt-1" dir="auto" data-design-text-token="headline-lg">
+                  شقة للبيع — التجمع الخامس
+                </h2>
+              </div>
+              <span class="rounded-full bg-jade-tint text-jade-text border border-jade-green px-2.5 py-1 font-label text-label-sm shrink-0">
+                Available
+              </span>
+            </div>
+
+            <!-- Bold KPI Row -->
+            <div class="px-6 py-5 bg-surface-subtle border-b border-silver-gray grid grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-slate-muted uppercase" data-design-text-token="label-sm">Asking Price</span>
+                <span id="preview-price" class="font-headline text-headline-lg text-primary tabular-nums" dir="ltr" data-design-text-token="headline-lg">3,500,000 EGP</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-slate-muted uppercase" data-design-text-token="label-sm">Total Area</span>
+                <span id="preview-size" class="font-headline text-headline-lg text-primary tabular-nums" dir="ltr" data-design-text-token="headline-lg">165 sqm</span>
+              </div>
+            </div>
+
+            <!-- Scrubbed Arabic Summary -->
+            <div class="p-6">
+              <h3 class="font-label text-label-sm text-slate-muted uppercase mb-2" data-design-text-token="label-sm">Property Highlights</h3>
+              <p id="preview-desc" class="font-body text-arabic-title text-on-surface leading-relaxed" dir="auto" data-design-text-token="arabic-title">
+                تشطيب الترا سوبر لوكس، 3 غرف نوم، 2 حمام، فيو مفتوح على حديقة، استلام فوري.
+              </p>
+            </div>
+
+            <!-- Obsidian Black (#0F172A) White-Label Broker Footer -->
+            <footer class="bg-primary text-on-primary px-6 py-4 flex items-center justify-between gap-4">
+              <div class="flex flex-col">
+                <span class="font-body text-arabic-body text-on-primary" dir="auto" data-design-text-token="arabic-body">كريم منصور</span>
+                <span class="font-label text-label-sm text-silver-gray" data-design-text-token="label-sm">Mansour Real Estate</span>
+              </div>
+              <div class="flex items-center gap-2 bg-jade-green text-primary px-3 py-1.5 rounded font-label text-label-lg tabular-nums" dir="ltr">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+                <span data-design-text-token="label-lg">01001234567</span>
+              </div>
+            </footer>
+          </div>
+
+          <!-- Export & 1-Click Share Actions -->
+          <div class="max-w-xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="showExportToast(&#39;PNG card (1080x1350) ready for download with your branding.&#39;)" class="h-10 px-4 rounded bg-surface border border-primary text-primary hover:bg-surface-subtle font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Download PNG</span>
+            </button>
+
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="copyFormattedText()" class="h-10 px-4 rounded bg-surface border border-silver-gray text-primary hover:bg-surface-subtle font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-lg">Copy Text</span>
+              </button>
+
+              <a id="whatsapp-share-link" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="https://wa.me/?text=%D8%B4%D9%82%D8%A9%20%D9%84%D9%84%D8%A8%D9%8A%D8%B9%20-%20%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9%20%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3" target="_blank" rel="noopener noreferrer" class="h-10 px-4 rounded bg-jade-green hover:bg-jade-hover text-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">share</span>
+                <span data-design-text-token="label-lg">Share to WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Formatted WhatsApp Text Preview -->
+          <div class="bg-surface border border-silver-gray rounded-md p-5 max-w-xl w-full mx-auto flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-slate-muted uppercase" data-design-text-token="label-sm">Formatted WhatsApp Text Preview</span>
+              <span class="font-label text-label-sm text-jade-text" data-design-text-token="label-sm">0 Competitor Numbers</span>
+            </div>
+            <pre id="whatsapp-text-preview" dir="auto" class="whitespace-pre-wrap font-body text-arabic-body text-on-surface bg-surface-subtle p-4 rounded border border-silver-gray">شقة للبيع — التجمع الخامس
+المساحة: 165 متر
+السعر: 3,500,000 جنيه
+التفاصيل: تشطيب الترا سوبر لوكس، 3 غرف نوم، 2 حمام، فيو مفتوح على حديقة، استلام فوري.
+
+للتواصل والمعاينة:
+كريم منصور — Mansour Real Estate
+01001234567</pre>
+          </div>
+
+          <div id="export-toast" class="hidden max-w-xl w-full mx-auto rounded bg-jade-tint border border-jade-green px-4 py-2.5 font-label text-label-sm text-jade-text"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    var listingsData = [
+      {
+        type: 'Apartment',
+        title: 'شقة للبيع — التجمع الخامس',
+        price: '3,500,000 EGP',
+        priceAr: '3,500,000 جنيه',
+        size: '165 sqm',
+        sizeAr: '165 متر',
+        desc: 'تشطيب الترا سوبر لوكس، 3 غرف نوم، 2 حمام، فيو مفتوح على حديقة، استلام فوري.',
+        brokerName: 'أ/ أحمد',
+        brokerPhone: '01012345678',
+        matchedBuyer: 'أحمد سامي (3M–4M)'
+      },
+      {
+        type: 'Duplex',
+        title: 'دوبلكس بحديقة — الشيخ زايد',
+        price: '6,200,000 EGP',
+        priceAr: '6,200,000 جنيه',
+        size: '240 sqm',
+        sizeAr: '240 متر',
+        desc: 'كمبوند هادئ قريب من هايبر وان، حديقة خاصة 60م، نص تشطيب.',
+        brokerName: 'أ/ طارق',
+        brokerPhone: '01123456789',
+        matchedBuyer: 'سارة محمود (5.5M–6.5M)'
+      },
+      {
+        type: 'Villa',
+        title: 'فيلا مستقلة — مدينتي',
+        price: 'Price on Request',
+        priceAr: 'السعر عند الطلب',
+        size: '320 sqm',
+        sizeAr: '320 متر',
+        desc: 'فيلا مستقلة موقع مميز في مدينتي، تشطيب كامل، جاهزة للمعاينة.',
+        brokerName: 'أ/ هاني',
+        brokerPhone: '01555667788',
+        matchedBuyer: 'No active match'
+      }
+    ];
+
+    function selectListing(idx, btn) {
+      var item = listingsData[idx];
+      document.getElementById('preview-type-pill').textContent = item.type;
+      document.getElementById('preview-title').textContent = item.title;
+      document.getElementById('preview-price').textContent = item.price;
+      document.getElementById('preview-size').textContent = item.size;
+      document.getElementById('preview-desc').textContent = item.desc;
+      document.getElementById('internal-broker-name').textContent = item.brokerName;
+      document.getElementById('internal-broker-phone').textContent = item.brokerPhone;
+      document.getElementById('internal-matched-buyer').textContent = item.matchedBuyer;
+      document.getElementById('cobroker-call-link').href = 'tel:' + item.brokerPhone;
+
+      var waMsg = item.title + '\nالمساحة: ' + item.sizeAr + '\nالسعر: ' + item.priceAr + '\nالتفاصيل: ' + item.desc + '\n\nللتواصل والمعاينة:\nكريم منصور — Mansour Real Estate\n01001234567';
+      document.getElementById('whatsapp-text-preview').textContent = waMsg;
+      document.getElementById('whatsapp-share-link').href = 'https://wa.me/?text=' + encodeURIComponent(waMsg);
+
+      document.querySelectorAll('[data-selector-btn]').forEach(function (b) {
+        b.className = 'w-full text-left p-3 rounded border border-silver-gray bg-surface hover:bg-surface-subtle flex flex-col gap-1 transition-colors duration-state-change';
+      });
+      btn.className = 'w-full text-left p-3 rounded border-2 border-jade-green bg-jade-tint flex flex-col gap-1 transition-colors duration-state-change';
+    }
+
+    function showExportToast(msg) {
+      var toast = document.getElementById('export-toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+    }
+
+    function copyFormattedText() {
+      var txt = document.getElementById('whatsapp-text-preview').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function () {});
+      }
+      showExportToast('Formatted white-label listing text copied to clipboard.');
+    }
+  </script>
+
+
+</body></html>

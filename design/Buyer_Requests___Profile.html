@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safqa — Buyer Requests &amp; Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="959c8a58e77994c7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F172A',
+        'on-primary': '#FFFFFF',
+        'obsidian-black': '#0F172A',
+        'jade-green': '#10B981',
+        'jade-hover': '#059669',
+        'jade-tint': '#ECFDF5',
+        'jade-text': '#065F46',
+        'silver-gray': '#D3D3D3',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F8FAFC',
+        'neutral-pill': '#F1F5F9',
+        'slate-muted': '#475569',
+        'status-warn': '#F59E0B',
+        'warn-tint': '#FEF3C7',
+        'warn-text': '#92400E',
+        'status-error': '#EF4444',
+        'error-tint': '#FEF2F2',
+        'error-text': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Roboto Slab"', 'sans-serif'],
+        'title': ['"Cairo"', 'sans-serif'],
+        'body': ['"Cairo"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'arabic-title': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700&amp;family=Roboto:wght@400;500;700&amp;family=Cairo:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-subtle text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Sticky Navbar (64px, Obsidian Black #0F172A, No Role-Switcher) -->
+    <header class="sticky top-0 z-30 h-16 bg-primary text-on-primary border-b border-primary">
+      <div class="max-w-[1280px] mx-auto h-full px-6 flex items-center justify-between gap-6">
+        <a href="../bulk-ingestion/BulkIngestionParser.html" class="min-w-[108px] px-2 py-1 inline-flex items-center gap-2.5 shrink-0" aria-label="Safqa Home">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 5L30 14.5V29H22.5V20.5H13.5V29H6V14.5L18 5Z" stroke="#10B981" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M12.5 18.5L16.5 22.5L25 14" stroke="#10B981" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-on-primary tracking-tight" data-design-text-token="headline-md">Safqa</span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-2">
+          <a href="../bulk-ingestion/BulkIngestionParser.html" class="px-3 py-1.5 rounded text-silver-gray hover:text-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Ingestion &amp; Inventory</span>
+          </a>
+          <a href="../card-generator/WhiteLabelCardGenerator.html" class="px-3 py-1.5 rounded text-silver-gray hover:text-on-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Card Generator</span>
+          </a>
+          <a href="../buyer-requests/BuyerRequestsProfile.html" aria-current="page" class="px-3 py-1.5 rounded bg-jade-green text-primary font-label text-label-lg whitespace-nowrap">
+            <span data-design-text-token="label-lg">Buyer Requests &amp; Profile</span>
+          </a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2.5 shrink-0">
+          <span id="nav-broker-name" class="font-body text-arabic-body text-on-primary" dir="auto" data-design-text-token="arabic-body">كريم منصور</span>
+          <span id="nav-broker-phone" class="text-silver-gray font-label text-label-sm tabular-nums" dir="ltr" data-design-text-token="label-sm">01001234567</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto p-6">
+      <div class="mb-6">
+        <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Buyer Requests &amp; White-Label Profile</h1>
+        <p class="font-label text-body-md text-slate-muted" data-design-text-token="body-md">
+          Manage active buyer criteria for instant green matching and configure the contact branding shown on your exported cards.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column (8 cols): Saved Buyer Requests CRUD & Table -->
+        <section class="lg:col-span-8 flex flex-col gap-4" aria-label="Saved Buyer Requests">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Saved Buyer Requests</h2>
+            <button type="button" onclick="toggleBuyerForm()" class="h-10 px-4 rounded bg-jade-green hover:bg-jade-hover text-primary font-label text-label-lg inline-flex items-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Add Buyer Request</span>
+            </button>
+          </div>
+
+          <!-- Add Buyer Request Form (Collapsible) -->
+          <form id="buyer-form" onsubmit="addBuyerRequest(event)" class="hidden bg-surface border border-silver-gray rounded-md p-5 flex-col gap-4">
+            <h3 class="font-headline text-headline-md text-primary">New Buyer Request</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface">Buyer Name</span>
+                <input id="buyer-name-input" type="text" required dir="auto" placeholder="أحمد سامي - مشتري التجمع" class="h-10 px-3 rounded bg-surface border border-silver-gray text-on-surface font-body text-body-md focus:outline-none focus:border-jade-green focus:ring-2 focus:ring-jade-green">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface">Target Area</span>
+                <input id="buyer-area-input" type="text" required dir="auto" placeholder="التجمع الخامس" class="h-10 px-3 rounded bg-surface border border-silver-gray text-on-surface font-body text-body-md focus:outline-none focus:border-jade-green focus:ring-2 focus:ring-jade-green">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface">Property Type</span>
+                <select id="buyer-type-input" class="h-10 px-3 rounded bg-surface border border-silver-gray text-on-surface font-label text-body-md focus:outline-none focus:border-jade-green focus:ring-2 focus:ring-jade-green">
+                  <option value="Apartment">Apartment</option>
+                  <option value="Duplex">Duplex</option>
+                  <option value="Villa">Villa</option>
+                  <option value="Commercial">Commercial</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface">Max Budget (EGP)</span>
+                <input id="buyer-budget-input" type="number" required min="100000" dir="ltr" placeholder="4000000" class="h-10 px-3 rounded bg-surface border border-silver-gray text-on-surface font-label text-body-md tabular-nums focus:outline-none focus:border-jade-green focus:ring-2 focus:ring-jade-green">
+              </label>
+            </div>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="toggleBuyerForm()" class="h-10 px-4 rounded bg-surface border border-silver-gray text-primary font-label text-label-lg">Cancel</button>
+              <button type="submit" class="h-10 px-4 rounded bg-jade-green hover:bg-jade-hover text-primary font-label text-label-lg">Save Buyer Request</button>
+            </div>
+          </form>
+
+          <!-- Buyer Requests Table -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-silver-gray rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-silver-gray">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-primary">
+                    <span data-design-text-token="label-sm">Buyer Name</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-primary">
+                    <span data-design-text-token="label-sm">Area</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-primary">
+                    <span data-design-text-token="label-sm">Type</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-primary">
+                    <span data-design-text-token="label-sm">Max Budget (EGP)</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-primary">
+                    <span data-design-text-token="label-sm">Matches</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase text-primary text-right">
+                    <span data-design-text-token="label-sm">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="buyers-tbody" class="divide-y divide-silver-gray">
+                <tr class="h-12 hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-4 py-3 font-body text-arabic-body text-on-surface" dir="auto">
+                    <span data-design-text-token="arabic-body">أحمد سامي - مشتري التجمع</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-arabic-body text-on-surface" dir="auto">
+                    <span data-design-text-token="arabic-body">التجمع الخامس</span>
+                  </td>
+                  <td class="px-4 py-3 font-label text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Apartment</span>
+                  </td>
+                  <td class="px-4 py-3 font-label text-body-md text-on-surface tabular-nums" dir="ltr">
+                    <span data-design-text-token="body-md">4,000,000 EGP</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center rounded-full bg-jade-tint text-jade-text border border-jade-green px-2.5 py-0.5 font-label text-label-sm">2 Matches</span>
+                  </td>
+                  <td class="px-4 py-3 text-right whitespace-nowrap">
+                    <button type="button" onclick="deleteBuyerRow(this)" aria-label="Delete buyer request" class="text-slate-muted hover:text-status-error p-1 transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-lg" aria-hidden="true">delete</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="h-12 hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-4 py-3 font-body text-arabic-body text-on-surface" dir="auto">
+                    <span data-design-text-token="arabic-body">سارة محمود</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-arabic-body text-on-surface" dir="auto">
+                    <span data-design-text-token="arabic-body">الشيخ زايد</span>
+                  </td>
+                  <td class="px-4 py-3 font-label text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Duplex</span>
+                  </td>
+                  <td class="px-4 py-3 font-label text-body-md text-on-surface tabular-nums" dir="ltr">
+                    <span data-design-text-token="body-md">6,500,000 EGP</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center rounded-full bg-jade-tint text-jade-text border border-jade-green px-2.5 py-0.5 font-label text-label-sm">1 Match</span>
+                  </td>
+                  <td class="px-4 py-3 text-right whitespace-nowrap">
+                    <button type="button" onclick="deleteBuyerRow(this)" aria-label="Delete buyer request" class="text-slate-muted hover:text-status-error p-1 transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-lg" aria-hidden="true">delete</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="h-12 hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-4 py-3 font-body text-arabic-body text-on-surface" dir="auto">
+                    <span data-design-text-token="arabic-body">طارق حسن</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-arabic-body text-on-surface" dir="auto">
+                    <span data-design-text-token="arabic-body">المعادي</span>
+                  </td>
+                  <td class="px-4 py-3 font-label text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Apartment</span>
+                  </td>
+                  <td class="px-4 py-3 font-label text-body-md text-on-surface tabular-nums" dir="ltr">
+                    <span data-design-text-token="body-md">3,000,000 EGP</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center rounded-full bg-neutral-pill text-on-surface px-2.5 py-0.5 font-label text-label-sm">0 Matches</span>
+                  </td>
+                  <td class="px-4 py-3 text-right whitespace-nowrap">
+                    <button type="button" onclick="deleteBuyerRow(this)" aria-label="Delete buyer request" class="text-slate-muted hover:text-status-error p-1 transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-lg" aria-hidden="true">delete</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="h-12 hover:bg-surface-subtle transition-colors duration-state-change">
+                  <td class="px-4 py-3 font-body text-arabic-body text-on-surface" dir="auto">
+                    <span data-design-text-token="arabic-body">نهى عبد الله</span>
+                  </td>
+                  <td class="px-4 py-3 font-body text-arabic-body text-on-surface" dir="auto">
+                    <span data-design-text-token="arabic-body">مدينتي</span>
+                  </td>
+                  <td class="px-4 py-3 font-label text-body-md text-on-surface">
+                    <span data-design-text-token="body-md">Villa</span>
+                  </td>
+                  <td class="px-4 py-3 font-label text-body-md text-on-surface tabular-nums" dir="ltr">
+                    <span data-design-text-token="body-md">11,000,000 EGP</span>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="inline-flex items-center rounded-full bg-neutral-pill text-on-surface px-2.5 py-0.5 font-label text-label-sm">0 Matches</span>
+                  </td>
+                  <td class="px-4 py-3 text-right whitespace-nowrap">
+                    <button type="button" onclick="deleteBuyerRow(this)" aria-label="Delete buyer request" class="text-slate-muted hover:text-status-error p-1 transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-lg" aria-hidden="true">delete</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Right Column (4 cols): White-Label Broker Profile Setup -->
+        <aside class="lg:col-span-4 bg-surface border border-silver-gray rounded-md p-5 flex flex-col gap-4" aria-label="White-Label Broker Profile">
+          <div>
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">White-Label Contact Profile</h2>
+            <p class="font-label text-body-md text-slate-muted mt-1" data-design-text-token="body-md">
+              Appears in the footer of every PNG card and WhatsApp message you share.
+            </p>
+          </div>
+
+          <form onsubmit="saveProfile(event)" class="flex flex-col gap-4">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Display Name</span>
+              <input id="profile-name" type="text" dir="auto" value="كريم منصور" required class="h-10 px-3 rounded bg-surface border border-silver-gray text-on-surface font-body text-body-md focus:outline-none focus:border-jade-green focus:ring-2 focus:ring-jade-green">
+            </label>
+
+            <label data-component-id="input-field-tel" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Public WhatsApp Phone</span>
+              <input id="profile-phone" type="tel" dir="ltr" value="01001234567" required class="h-10 px-3 rounded bg-surface border border-silver-gray text-on-surface font-label text-body-md tabular-nums focus:outline-none focus:border-jade-green focus:ring-2 focus:ring-jade-green">
+              <span id="profile-phone-error" class="hidden font-label text-label-sm text-status-error" role="alert">
+                Enter a valid Egyptian or MENA phone number (e.g., 010XXXXXXXX).
+              </span>
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Brokerage / Brand Title (Optional)</span>
+              <input id="profile-brand" type="text" value="Mansour Real Estate" class="h-10 px-3 rounded bg-surface border border-silver-gray text-on-surface font-label text-body-md focus:outline-none focus:border-jade-green focus:ring-2 focus:ring-jade-green">
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="h-10 px-4 w-full rounded bg-jade-green hover:bg-jade-hover text-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg">Save Profile</span>
+            </button>
+          </form>
+
+          <div id="profile-toast" class="hidden rounded bg-jade-tint border border-jade-green px-3 py-2 font-label text-label-sm text-jade-text">
+            Profile updated successfully.
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleBuyerForm() {
+      var form = document.getElementById('buyer-form');
+      if (form.classList.contains('hidden')) {
+        form.classList.remove('hidden');
+        form.classList.add('flex');
+      } else {
+        form.classList.add('hidden');
+        form.classList.remove('flex');
+      }
+    }
+
+    function addBuyerRequest(e) {
+      e.preventDefault();
+      var name = document.getElementById('buyer-name-input').value.trim();
+      var area = document.getElementById('buyer-area-input').value.trim();
+      var type = document.getElementById('buyer-type-input').value;
+      var budget = Number(document.getElementById('buyer-budget-input').value).toLocaleString('en-US') + ' EGP';
+      var tbody = document.getElementById('buyers-tbody');
+      var tr = document.createElement('tr');
+      tr.className = 'h-12 hover:bg-surface-subtle transition-colors duration-state-change';
+      tr.innerHTML =
+        '<td class="px-4 py-3 font-body text-arabic-body text-on-surface" dir="auto">' + name + '</td>' +
+        '<td class="px-4 py-3 font-body text-arabic-body text-on-surface" dir="auto">' + area + '</td>' +
+        '<td class="px-4 py-3 font-label text-body-md text-on-surface">' + type + '</td>' +
+        '<td class="px-4 py-3 font-label text-body-md text-on-surface tabular-nums" dir="ltr">' + budget + '</td>' +
+        '<td class="px-4 py-3"><span class="inline-flex items-center rounded-full bg-neutral-pill text-on-surface px-2.5 py-0.5 font-label text-label-sm">0 Matches</span></td>' +
+        '<td class="px-4 py-3 text-right whitespace-nowrap"><button type="button" onclick="deleteBuyerRow(this)" aria-label="Delete buyer request" class="text-slate-muted hover:text-status-error p-1"><span class="material-symbols-outlined text-lg" aria-hidden="true">delete</span></button></td>';
+      tbody.prepend(tr);
+      document.getElementById('buyer-form').reset();
+      toggleBuyerForm();
+    }
+
+    function deleteBuyerRow(btn) {
+      var row = btn.closest('tr');
+      row.remove();
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      var name = document.getElementById('profile-name').value.trim();
+      var phone = document.getElementById('profile-phone').value.trim();
+      var err = document.getElementById('profile-phone-error');
+      var toast = document.getElementById('profile-toast');
+      if (!/^\+?\d{10,15}$/.test(phone)) {
+        err.classList.remove('hidden');
+        toast.classList.add('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      document.getElementById('nav-broker-name').textContent = name;
+      document.getElementById('nav-broker-phone').textContent = phone;
+      toast.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

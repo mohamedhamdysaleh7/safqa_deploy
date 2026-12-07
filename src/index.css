@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0F172A;
+  --color-on-primary: #FFFFFF;
+  --color-obsidian-black: #0F172A;
+  --color-jade-green: #10B981;
+  --color-jade-hover: #059669;
+  --color-jade-tint: #ECFDF5;
+  --color-jade-text: #065F46;
+  --color-silver-gray: #D3D3D3;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #0F172A;
+  --color-surface-subtle: #F8FAFC;
+  --color-neutral-pill: #F1F5F9;
+  --color-slate-muted: #475569;
+  --color-status-warn: #F59E0B;
+  --color-warn-tint: #FEF3C7;
+  --color-warn-text: #92400E;
+  --color-status-error: #EF4444;
+  --color-error-tint: #FEF2F2;
+  --color-error-text: #991B1B;
+
+  --font-headline: "Roboto Slab", serif;
+  --font-title: "Cairo", sans-serif;
+  --font-body: "Cairo", sans-serif;
+  --font-label: "Roboto", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-label);
+    background-color: var(--color-surface-subtle);
+    color: var(--color-on-surface);
+  }
+}
